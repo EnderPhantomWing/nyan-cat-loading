@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "dev.chwoo.nyan.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+      "SplashOverlayMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
