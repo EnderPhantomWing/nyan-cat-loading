@@ -3,7 +3,10 @@ package dev.chwoo.nyan.client.mixin;
 import java.util.function.IntSupplier;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.render.RenderLayer; //class_1921
+//Rendering pipeline of 1.21.6+
+import net.minecraft.client.gl.RenderPipelines;
+//Rendering pipeline of 1.21.2~1.21.5
+//import net.minecraft.client.render.RenderLayer; //class_1921
 import net.minecraft.util.Identifier; //class_2960
 import net.minecraft.client.MinecraftClient; //class_310
 import net.minecraft.client.gui.DrawContext; //class_332
@@ -23,7 +26,7 @@ public class SplashOverlayMixin {
 	@Shadow
 	@Final
 	private static final IntSupplier BRAND_ARGB = () -> {
-		return ((Boolean) net.minecraft.client.MinecraftClient.getInstance().options.getMonochromeLogo().getValue()).booleanValue() ? -16777216 : -16764058;
+		return ((Boolean) MinecraftClient.getInstance().options.getMonochromeLogo().getValue()).booleanValue() ? -16777216 : -16764058;
 	};
 	@Unique
 	int[] colors = {16580608, 16619776, 16645376, 3407104, 39166, 6697981};
@@ -35,7 +38,7 @@ public class SplashOverlayMixin {
 	 * @reason decompile
 	 */
 	@Overwrite
-	private void renderProgressBar(net.minecraft.client.gui.DrawContext drawContext, int minX, int minY, int maxX, int maxY, float opacity) {
+	private void renderProgressBar(DrawContext drawContext, int minX, int minY, int maxX, int maxY, float opacity) {
 		int startX;
 		int scale = ((Integer) net.minecraft.client.MinecraftClient.getInstance().options.getGuiScale().getValue()).intValue();
 		if (scale > 4) {
@@ -44,7 +47,7 @@ public class SplashOverlayMixin {
 		int[] conf = this.config[scale];
 		int totH = conf[0] * this.colors.length;
 		int minY2 = minY - (totH / 2);
-		int progX = net.minecraft.util.math.MathHelper.ceil((maxX - minX) * this.progress);
+		int progX = MathHelper.ceil((maxX - minX) * this.progress);
 		int alpha = Math.round(opacity * 255.0f);
 		int colH = conf[0];
 		int width = conf[1];
@@ -65,6 +68,6 @@ public class SplashOverlayMixin {
 		int imgH = (int) (totH * 1.3d);
 		int imgW = (int) (imgH * 1.6d);
 		int tail = (int) Math.ceil(imgW * 0.2022d);
-		drawContext.drawTexture(net.minecraft.client.render.RenderLayer::getGuiTexturedOverlay, net.minecraft.util.Identifier.of("nyan", "textures/sprites/" + sprite + ".png"), (minX + progX) - tail, minY2 - (imgH / 10), 0.0f, 0.0f, imgW, imgH, imgW, imgH, imgW, imgH, (alpha << 24) | 16777215);
+		drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, Identifier.of("nyan", "textures/sprites/" + sprite + ".png"), (minX + progX) - tail, minY2 - (imgH / 10), 0.0f, 0.0f, imgW, imgH, imgW, imgH, imgW, imgH, (alpha << 24) | 16777215);
 	}
 }
