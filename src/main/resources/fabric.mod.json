@@ -1,30 +1,36 @@
 {
 	"schemaVersion": 1,
-	"id": "nyan",
+	"id": "nyan_cat_loading",
 	"version": "${version}",
-	"name": "nyan",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Nyan Cat Loading",
+	"description": "Change your loading bar to the Nyan Cat!",
 	"authors": [
-		"Me!"
+		"KrHanwoo(chw)"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/mod/nyan-cat-loading/",
+		"sources": "https://github.com/EnderPhantomWing/nyan-cat-loading/"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/nyan/icon.png",
 	"environment": "*",
 	"entrypoints": {
+		"client": [
+			"dev.chwoo.nyan.client.NyanClient"
+		],
 		"main": [
 			"dev.chwoo.nyan.Nyan"
 		]
 	},
 	"mixins": [
-		"nyan.mixins.json"
+		{
+			"config": "nyan.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
-		"fabricloader": ">=0.18.4",
-		"minecraft": "~1.21.4",
+		"fabricloader": ">=0.16.9",
+		"minecraft": ">=1.21.2",
 		"java": ">=21",
 		"fabric-api": "*"
 	}
